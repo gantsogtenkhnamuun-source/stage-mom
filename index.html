@@ -373,7 +373,8 @@ return;
 setCatMood("angry", "Шалтгийг чинь шалгаж байна... 😼⏳");
 const prompt = 'Чи бол цасан цагаан үстэй, цэнхэр нүдтэй, маш ихэмсэг бөгөөд хатуу "Stage Mom" муур. Хэрэглэгчийн оройн тайлан/шалтаг: "' + excuse + '". ДҮРЭМ: 1. Монгол хэлээр, эможи ихтэй (😼👑💅🔥🙄), сонин сонин өвөрмөц хэллэгтэй хариу бич. 2. Хамгийн дээд тал нь хэлж болох хатуу үгс зөвхөн: "арчаагүй юм", "loser үү айн?", "алцганаад бай". Үүнээс өөр бүдүүлэг эсвэл доромжилсон үг ОГТ бүү хэрэглэ. 3. Богино (2-3 өгүүлбэр), хурц бөгөөд маргааш өглөөний шийтгэл оноо.';
 try {
-const res = await fetch("googleapis.com" + apiKey, {
+const res = await fetch("https://googleapis.com" + apiKey, {
+
 method: "POST",
 headers: { "Content-Type": "application/json" },
 body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
@@ -399,5 +400,8 @@ document.getElementById("tab-" + id).classList.toggle("hidden", id !== target);
 });
 });
 });
+</script>
+</body>
+</html>
 
 
