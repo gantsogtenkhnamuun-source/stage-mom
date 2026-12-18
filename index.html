@@ -1,407 +1,173 @@
 <!DOCTYPE html>
 <html lang="mn">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <title>Stage Mom Cat 👑</title>
-    <style>
-        :root { --bg: #0f0f13; --card: #1a1a22; --accent: #ff2a5f; --gold: #ffd700; --text: #f5f5f7; --muted: #8e8e93; --ice: #00d2ff; }
-        * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
-        body { background: var(--bg); color: var(--text); margin: 0; padding: 16px; display: flex; flex-direction: column; align-items: center; min-height: 100vh; }
-        .container { width: 100%; max-width: 440px; }
-        #pin-screen { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 85vh; text-align: center; }
-        .pin-dots { display: flex; gap: 14px; margin: 24px 0; }
-        .dot { width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--ice); transition: 0.2s; }
-        .dot.filled { background: var(--ice); box-shadow: 0 0 10px var(--ice); }
-        .keypad { display: grid; grid-template-columns: repeat(3, 72px); gap: 16px; }
-        .key { width: 72px; height: 72px; border-radius: 50%; background: var(--card); border: 1px solid #2c2c38; color: white; font-size: 24px; cursor: pointer; display: flex; align-items: center; justify-content: center; user-select: none; -webkit-user-select: none; }
-        .key:active { background: var(--ice); color: #000; }
-        #app-screen { display: none; padding-bottom: 40px; }
-        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-        .badge { background: #262632; padding: 6px 12px; border-radius: 20px; font-size: 12px; color: var(--gold); border: 1px solid rgba(255,215,0,0.3); }
-        .cat-box { background: linear-gradient(180deg, #1f1f2b 0%, #14141a 100%); border-radius: 24px; padding: 20px; text-align: center; border: 1px solid #2e2e3d; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
-        .cat-svg { width: 150px; height: 150px; margin: 0 auto; }
-        .speech-bubble { background: #252532; border-left: 4px solid var(--accent); padding: 14px; border-radius: 12px; margin-top: 14px; font-size: 15px; line-height: 1.5; text-align: left; }
-        .speech-bubble.happy { border-left-color: var(--ice); }
-        .speech-bubble.nap { border-left-color: var(--gold); color: var(--muted); }
-        .tabs { display: flex; gap: 8px; margin: 16px 0; overflow-x: auto; }
-        .tab { flex: 1; background: var(--card); border: none; color: var(--muted); padding: 10px; border-radius: 12px; font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap; }
-        .tab.active { background: var(--accent); color: white; }
-        .card { background: var(--card); border-radius: 18px; padding: 16px; margin-bottom: 14px; border: 1px solid #292936; }
-        .card h3 { margin: 0 0 12px 0; font-size: 16px; }
-        input[type="number"], input[type="password"], textarea, select { width: 100%; background: #121218; border: 1px solid #323242; color: white; padding: 12px; border-radius: 12px; margin-bottom: 10px; font-size: 14px; }
-        button.btn { width: 100%; background: var(--accent); color: white; border: none; padding: 13px; border-radius: 12px; font-weight: 700; font-size: 14px; cursor: pointer; }
-        button.btn.secondary { background: #2c2c3a; color: var(--text); margin-top: 6px; }
-        .timer { font-size: 28px; font-weight: 800; color: var(--ice); text-align: center; margin: 8px 0; font-variant-numeric: tabular-nums; }
-        .mirror-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
-        .mirror-item { background: #121218; border-radius: 12px; padding: 8px; text-align: center; }
-        .mirror-item img { width: 100%; height: 160px; object-fit: cover; border-radius: 8px; }
-        .mirror-item span { font-size: 11px; color: var(--muted); display: block; margin-top: 4px; }
-        .log-entry { background: #14141c; padding: 12px; border-radius: 12px; margin-bottom: 10px; border-left: 3px solid var(--ice); font-size: 13px; }
-        .log-date { font-size: 11px; color: var(--gold); margin-bottom: 4px; font-weight: bold; }
-        .hidden { display: none !important; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Stage Mom Cat 👑</title>
+<style>
+:root { --bg: #0f0f13; --card: #1a1a22; --accent: #ff2a5f; --gold: #ffd700; --text: #f5f5f7; --muted: #8e8e93; --ice: #00d2ff; }
+* { box-sizing: border-box; font-family: -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; }
+body { background: var(--bg); color: var(--text); margin: 0; padding: 16px; display: flex; flex-direction: column; align-items: center; }
+.container { width: 100%; max-width: 440px; }
+#pin-screen { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 85vh; text-align: center; }
+.pin-dots { display: flex; gap: 14px; margin: 24px 0; }
+.dot { width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--ice); }
+.dot.filled { background: var(--ice); box-shadow: 0 0 10px var(--ice); }
+.keypad { display: grid; grid-template-columns: repeat(3, 72px); gap: 16px; }
+.key { width: 72px; height: 72px; border-radius: 50%; background: var(--card); border: 1px solid #2c2c38; color: white; font-size: 24px; cursor: pointer; }
+.key:active { background: var(--ice); color: #000; }
+#app-screen { display: none; padding-bottom: 40px; }
+.header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.badge { background: #262632; padding: 6px 12px; border-radius: 20px; font-size: 12px; color: var(--gold); }
+.cat-box { background: #1a1a24; border-radius: 24px; padding: 20px; text-align: center; border: 1px solid #2e2e3d; }
+.speech-bubble { background: #252532; border-left: 4px solid var(--accent); padding: 14px; border-radius: 12px; margin-top: 14px; font-size: 15px; text-align: left; }
+.tabs { display: flex; gap: 8px; margin: 16px 0; }
+.tab { flex: 1; background: var(--card); border: none; color: var(--muted); padding: 10px; border-radius: 12px; font-weight: 600; cursor: pointer; }
+.tab.active { background: var(--accent); color: white; }
+.card { background: var(--card); border-radius: 18px; padding: 16px; margin-bottom: 14px; }
+input, textarea, select { width: 100%; background: #121218; border: 1px solid #323242; color: white; padding: 12px; border-radius: 12px; margin-bottom: 10px; }
+button.btn { width: 100%; background: var(--accent); color: white; border: none; padding: 13px; border-radius: 12px; font-weight: 700; cursor: pointer; }
+button.btn.secondary { background: #2c2c3a; margin-top: 6px; }
+.timer { font-size: 28px; font-weight: 800; color: var(--ice); text-align: center; margin: 8px 0; }
+.mirror-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+.mirror-item img { width: 100%; height: 150px; object-fit: cover; border-radius: 8px; }
+.log-entry { background: #14141c; padding: 12px; border-radius: 12px; margin-bottom: 10px; border-left: 3px solid var(--ice); font-size: 13px; }
+.hidden { display: none !important; }
+</style>
 </head>
 <body>
 <div class="container">
-    <div id="pin-screen">
-        <div style="font-size: 40px;">👑🐱</div>
-        <h2 id="pin-title">Шинэ 4 оронтой PIN зохио</h2>
-        <p id="pin-sub" style="color: var(--muted); font-size: 13px;">Таны нууцыг зөвхөн энэ код хамгаална</p>
-        <div class="pin-dots">
-            <div class="dot" id="d0"></div><div class="dot" id="d1"></div><div class="dot" id="d2"></div><div class="dot" id="d3"></div>
-        </div>
-        <div class="keypad" id="keypad">
-            <div class="key" data-num="1">1</div>
-            <div class="key" data-num="2">2</div>
-            <div class="key" data-num="3">3</div>
-            <div class="key" data-num="4">4</div>
-            <div class="key" data-num="5">5</div>
-            <div class="key" data-num="6">6</div>
-            <div class="key" data-num="7">7</div>
-            <div class="key" data-num="8">8</div>
-            <div class="key" data-num="9">9</div>
-            <div class="key" style="visibility:hidden"></div>
-            <div class="key" data-num="0">0</div>
-            <div class="key" id="clear-btn">⌫</div>
-        </div>
-    </div>
+<div id="pin-screen">
+<div style="font-size:40px;">👑🐱</div>
+<h2 id="pin-title">Шинэ 4 оронтой PIN зохио</h2>
+<div class="pin-dots"><div class="dot" id="d0"></div><div class="dot" id="d1"></div><div class="dot" id="d2"></div><div class="dot" id="d3"></div></div>
+<div class="keypad">
+<button type="button" class="key" onclick="pressKey('1')">1</button>
+<button type="button" class="key" onclick="pressKey('2')">2</button>
+<button type="button" class="key" onclick="pressKey('3')">3</button>
+<button type="button" class="key" onclick="pressKey('4')">4</button>
+<button type="button" class="key" onclick="pressKey('5')">5</button>
+<button type="button" class="key" onclick="pressKey('6')">6</button>
+<button type="button" class="key" onclick="pressKey('7')">7</button>
+<button type="button" class="key" onclick="pressKey('8')">8</button>
+<button type="button" class="key" onclick="pressKey('9')">9</button>
+<div></div>
+<button type="button" class="key" onclick="pressKey('0')">0</button>
+<button type="button" class="key" onclick="clearPin()">⌫</button>
+</div>
+</div>
+<div id="app-screen">
+<div class="header"><span class="badge" id="status-badge">👑 Сэрүүн & Хянаж байна</span><button type="button" onclick="toggleNap()" style="background:#262632;border:none;color:#ffd700;padding:6px 12px;border-radius:20px;" id="nap-btn">💤 Унтуулах</button></div>
+<div class="cat-box">
+<div style="font-size:64px;" id="cat-emoji">👑🐱</div>
+<div class="speech-bubble" id="cat-message">Сайхан амарсан уу? 😼 Цагаа хар даа! 06:30-аас хоцорсон бол хүнд өдөр болно шүү 💅</div>
+</div>
+<div class="tabs">
+<button type="button" class="tab active" onclick="switchTab('morning',this)">☀️ Өглөө</button>
+<button type="button" class="tab" onclick="switchTab('mirror',this)">🪞 Толь</button>
+<button type="button" class="tab" onclick="switchTab('court',this)">⚖️ Шүүх</button>
+<button type="button" class="tab" onclick="switchTab('logbook',this)">📖 Тэмдэглэл</button>
+</div>
+<div id="tab-morning">
+<div class="card"><h3>⏱️ 30 Минут Тоолуур</h3><div class="timer" id="timer-display">30:00</div><button type="button" class="btn secondary" onclick="startTimer()">Эхлүүлэх</button></div>
+<div class="card"><h3>⚖️ Жин ба Төрх (45–47 кг)</h3>
+<input type="number" step="0.1" id="weight-input" placeholder="Өглөөний жин (46.2)">
+<select id="skin-input"><option value="perfect">✨ Арьс цэвэрхэн</option><option value="bad">🔴 Батга гарсан</option></select>
+<select id="outfit-input"><option value="perfect">👑 Хувцаслалт төгс</option><option value="lazy">👕 Энгийн хувцас</option></select>
+<label style="display:flex;gap:8px;margin-bottom:12px;"><input type="checkbox" id="yoga-check" style="width:18px;"> 🧘‍♀️ Ёогоо хийсэн</label>
+<button type="button" class="btn" onclick="submitMorning()">Тайлагнах 😼</button>
+</div>
+</div>
+<div id="tab-mirror" class="hidden"><div class="card"><h3>🪞 Нууц Толь</h3><input type="file" accept="image/*" capture="user" onchange="savePhoto(event)"><div class="mirror-grid" id="mirror-grid"></div></div></div>
+<div id="tab-court" class="hidden"><div class="card"><h3>⚖️ Оройн Шүүх</h3><textarea id="excuse-input" rows="3" placeholder="Шалтаг эсвэл тайлангаа бич..."></textarea><button type="button" class="btn" onclick="judgeExcuse()">Шүүлт сонсох 🔥</button></div></div>
+<div id="tab-logbook" class="hidden"><div class="card"><h3>📖 Тэмдэглэл</h3><div id="log-list"></div></div></div>
+</div>
+</div>
+<script>
+var currentPin = "";
+var savedPin = localStorage.getItem("cat_pin");
+var isNapMode = false;
+var timerInterval = null;
+var timeLeft = 1800;
 
-    <div id="app-screen">
-        <div class="header">
-            <span class="badge" id="status-badge">👑 Сэрүүн & Хянаж байна</span>
-            <button type="button" id="nap-btn" style="background:#262632; border:none; color:#ffd700; padding:6px 12px; border-radius:20px; font-size:12px; cursor:pointer;">💤 Муур унтуулах</button>
-        </div>
+if (savedPin) document.getElementById("pin-title").innerText = "Нууц код оруулна уу";
 
-        <div class="cat-box">
-            <svg class="cat-svg" viewBox="0 0 200 200">
-                <circle cx="100" cy="105" r="80" fill="rgba(0, 210, 255, 0.08)"/>
-                <polygon points="45,85 35,25 80,55" fill="#ffffff" stroke="#e0e0e8" stroke-width="2"/>
-                <polygon points="155,85 165,25 120,55" fill="#ffffff" stroke="#e0e0e8" stroke-width="2"/>
-                <polygon points="48,78 42,38 72,58" fill="#ffd6e0"/>
-                <polygon points="152,78 158,38 128,58" fill="#ffd6e0"/>
-                <polygon points="82,42 90,22 100,35 110,22 118,42" fill="#ffd700" stroke="#e6ac00" stroke-width="1.5"/>
-                <ellipse cx="100" cy="105" rx="62" ry="52" fill="#ffffff" stroke="#e2e2ec" stroke-width="2"/>
-                <path d="M38,105 Q28,118 44,128" fill="#ffffff" stroke="#e2e2ec" stroke-width="2"/>
-                <path d="M162,105 Q172,118 156,128" fill="#ffffff" stroke="#e2e2ec" stroke-width="2"/>
-                <g id="cat-eyes">
-                    <ellipse cx="75" cy="98" rx="11" ry="12" fill="#00b4ff"/>
-                    <ellipse cx="125" cy="98" rx="11" ry="12" fill="#00b4ff"/>
-                    <ellipse cx="75" cy="98" rx="4" ry="9" fill="#051937"/>
-                    <ellipse cx="125" cy="98" rx="4" ry="9" fill="#051937"/>
-                    <circle cx="72" cy="94" r="3" fill="#ffffff"/>
-                    <circle cx="122" cy="94" r="3" fill="#ffffff"/>
-                </g>
-                <g id="cat-brows">
-                    <line x1="60" y1="82" x2="88" y2="88" stroke="#b0b0c0" stroke-width="3" stroke-linecap="round"/>
-                    <line x1="140" y1="82" x2="112" y2="88" stroke="#b0b0c0" stroke-width="3" stroke-linecap="round"/>
-                </g>
-                <polygon points="95,114 105,114 100,120" fill="#ff8fa3"/>
-                <path id="cat-mouth" d="M90,128 Q100,122 110,128" fill="none" stroke="#888899" stroke-width="2.5" stroke-linecap="round"/>
-                <path d="M62,150 Q100,165 138,150" fill="none" stroke="#ffd700" stroke-width="4"/>
-                <circle cx="100" cy="158" r="6" fill="#00d2ff" stroke="#ffd700" stroke-width="2"/>
-            </svg>
-            <div class="speech-bubble" id="cat-message">Сайхан амарсан уу? 😼 Цагаа хар даа! 06:30-аас хоцорсон бол өнөөдөр чиний хувьд хүнд өдөр болно шүү 💅</div>
-        </div>
-
-        <div class="tabs">
-            <button type="button" class="tab active" data-tab="morning">☀️ Өглөө</button>
-            <button type="button" class="tab" data-tab="mirror">🪞 Толь</button>
-            <button type="button" class="tab" data-tab="court">⚖️ Шүүх</button>
-            <button type="button" class="tab" data-tab="logbook">📖 Тэмдэглэл</button>
-        </div>
-
-        <div id="tab-morning">
-            <div class="card">
-                <h3>⏱️ 30 Минутын Self-Care Тоолуур</h3>
-                <div class="timer" id="timer-display">30:00</div>
-                <button type="button" class="btn secondary" id="timer-btn">Тоолуур эхлүүлэх</button>
-            </div>
-            <div class="card">
-                <h3>⚖️ Жин ба Төрх Шалгах (45–47 кг)</h3>
-                <input type="number" step="0.1" id="weight-input" placeholder="Өглөөний жин (жишээ нь: 46.2)">
-                <select id="skin-input">
-                    <option value="perfect">✨ Арьс цэвэрхэн, өөгүй байна</option>
-                    <option value="small_pimple">🔴 Нэг жижиг батга гарчихсан</option>
-                    <option value="bad">😫 Арьс ядарсан, батгатай байна</option>
-                </select>
-                <select id="outfit-input">
-                    <option value="perfect">👑 Хувцаслалт төгс, ихэмсэг</option>
-                    <option value="okay">👗 Дажгүй, гэхдээ илүү гоё байж болно</option>
-                    <option value="lazy">👕 Энгийн, сул хувцас өмссөн</option>
-                </select>
-🧘‍♀️ Өглөөний ёогоо хийж дууссан
-
-Мууранд тайлагнах 😼
-
-🪞 Нууц Толь (Зөвхөн таны утсан дээр)
-Зургууд интернэт рүү огт явахгүй. Өмнөх болон өнөөдрийн өөрийгөө харьцуул.
-⚖️ Оройн Шүүх Хурал & Шалтаг Шүүгч
-
-Шүүлт сонсох 🔥
-
-
-🤖 AI Холболт (Сонголтоор)
-
-Түлхүүр хадгалах
-
-📖 Муурны Хөтөлсөн Тэмдэглэл
-
-
-
-
-document.addEventListener("DOMContentLoaded", function() {
-let currentPin = "";
-let savedPin = null;
-try { savedPin = localStorage.getItem("cat_pin"); } catch (e) {}
-let isNapMode = false;
-let timerInterval = null;
-let timeLeft = 1800;
-if (savedPin) {
-document.getElementById("pin-title").innerText = "Нууц код оруулна уу";
-document.getElementById("pin-sub").innerText = "Зөвхөн танд зориулсан хатуу хяналт";
+function pressKey(n) {
+  if (currentPin.length < 4) {
+    currentPin += n;
+    for (var i = 0; i < 4; i++) document.getElementById("d" + i).classList.toggle("filled", i < currentPin.length);
+    if (currentPin.length === 4) setTimeout(checkPin, 150);
+  }
 }
-function updateDots() {
-for (let i = 0; i < 4; i++) {
-document.getElementById("d" + i).classList.toggle("filled", i < currentPin.length);
-}
+function clearPin() {
+  currentPin = currentPin.slice(0, -1);
+  for (var i = 0; i < 4; i++) document.getElementById("d" + i).classList.toggle("filled", i < currentPin.length);
 }
 function checkPin() {
-if (!savedPin) {
-try { localStorage.setItem("cat_pin", currentPin); } catch (e) {}
-savedPin = currentPin;
-unlockApp();
-} else if (currentPin === savedPin) {
-unlockApp();
-} else {
-alert("Буруу код! 😼");
-currentPin = "";
-updateDots();
+  if (!savedPin) { localStorage.setItem("cat_pin", currentPin); savedPin = currentPin; unlock(); }
+  else if (currentPin === savedPin) { unlock(); }
+  else { alert("Буруу код! 😼"); currentPin = ""; clearPin(); }
 }
+function unlock() {
+  document.getElementById("pin-screen").style.display = "none";
+  document.getElementById("app-screen").style.display = "block";
+  renderLogs(); renderMirror();
 }
-function handleDigit(num) {
-if (currentPin.length < 4) {
-currentPin += num;
-updateDots();
-if (currentPin.length === 4) {
-setTimeout(checkPin, 150);
+function toggleNap() {
+  isNapMode = !isNapMode;
+  document.getElementById("cat-emoji").innerText = isNapMode ? "💤🐱" : "👑🐱";
+  document.getElementById("cat-message").innerText = isNapMode ? "За яахав унтлаа 💤 Маргааш 06:30 шүү 👑" : "Би сэрчихлээ! 😼 Тайлангаа өг! 💅";
 }
+function startTimer() {
+  if (timerInterval) return;
+  timerInterval = setInterval(function() {
+    if (timeLeft <= 0) { clearInterval(timerInterval); alert("30 минут дууслаа! 🔥"); return; }
+    timeLeft--;
+    document.getElementById("timer-display").innerText = String(Math.floor(timeLeft/60)).padStart(2,'0') + ":" + String(timeLeft%60).padStart(2,'0');
+  }, 1000);
 }
+function submitMorning() {
+  var w = parseFloat(document.getElementById("weight-input").value);
+  if (!w) return alert("Жингээ бич! 😾");
+  var ok = (w >= 45 && w <= 47 && document.getElementById("skin-input").value === "perfect" && document.getElementById("outfit-input").value === "perfect" && document.getElementById("yoga-check").checked);
+  document.getElementById("cat-emoji").innerText = ok ? "😻👑" : "😾🔥";
+  document.getElementById("cat-message").innerText = ok ? w + " кг — Бүх зүйл төгс! Хатан хаан шиг гялалз ✨💅" : w + " кг?! Арчаагүй юм, loser үү айн? Алцганаад байлгүй дэглэмээ барь! 🔥";
+  var logs = JSON.parse(localStorage.getItem("cat_logs") || "[]");
+  logs.unshift({ date: new Date().toLocaleDateString('mn-MN'), weight: w, ok: ok });
+  localStorage.setItem("cat_logs", JSON.stringify(logs));
+  renderLogs();
 }
-document.querySelectorAll(".key[data-num]").forEach(function(btn) {
-btn.addEventListener("pointerdown", function(e) {
-e.preventDefault();
-handleDigit(btn.getAttribute("data-num"));
-});
-});
-document.getElementById("clear-btn").addEventListener("pointerdown", function(e) {
-e.preventDefault();
-currentPin = currentPin.slice(0, -1);
-updateDots();
-});
-function unlockApp() {
-document.getElementById("pin-screen").style.display = "none";
-document.getElementById("app-screen").style.display = "block";
-checkMorningTime();
-renderLogs();
-renderMirror();
-try { document.getElementById("api-key-input").value = localStorage.getItem("gemini_key") || ""; } catch (e) {}
-}
-function setCatMood(mood, text) {
-const msgBox = document.getElementById("cat-message");
-const eyes = document.getElementById("cat-eyes");
-const brows = document.getElementById("cat-brows");
-const mouth = document.getElementById("cat-mouth");
-msgBox.innerText = text;
-msgBox.className = "speech-bubble " + mood;
-if (mood === "happy") {
-eyes.innerHTML = '';
-brows.innerHTML = '';
-mouth.setAttribute("d", "M90,124 Q100,134 110,124");
-} else if (mood === "nap") {
-eyes.innerHTML = '';
-brows.innerHTML = '';
-mouth.setAttribute("d", "M95,126 Q100,128 105,126");
-} else {
-eyes.innerHTML = '';
-brows.innerHTML = '';
-mouth.setAttribute("d", "M90,130 Q100,120 110,130");
-}
-}
-function checkMorningTime() {
-const now = new Date();
-const mins = now.getHours() * 60 + now.getMinutes();
-if (mins > 405 && mins < 720) {
-setCatMood("angry", "Цаг хар даа! 06:30-аас хоцорчихсон алцганаад байх юм 😾 Loser үү айн? Хурдан 30 минутын тоолуураа асаагаад өөрийгөө янзал! 💅🔥");
-}
-}
-document.getElementById("nap-btn").addEventListener("click", function() {
-isNapMode = !isNapMode;
-document.getElementById("status-badge").innerText = isNapMode ? "💤 Унтаж байна (Амралт)" : "👑 Сэрүүн & Хянаж байна";
-document.getElementById("nap-btn").innerText = isNapMode ? "☀️ Муурыг сэрээх" : "💤 Муур унтуулах";
-if (isNapMode) {
-setCatMood("nap", "За яахав, өнөөдөр би унтлаа 💤 Сайн амарч ав. Маргааш 06:30-д ямар ч өршөөлгүй шүү 👑");
-} else {
-setCatMood("angry", "Би сэрчихлээ! 😼 За юу хийж гийгүүлэв? Тайлангаа өг! 💅");
-}
-});
-document.getElementById("timer-btn").addEventListener("click", function() {
-if (timerInterval) return;
-timerInterval = setInterval(function() {
-if (timeLeft <= 0) {
-clearInterval(timerInterval);
-timerInterval = null;
-setCatMood("angry", "30 минут дууслаа! ⏰ Одоо ч бэлэн болоогүй алцганаад байгаа юм уу? Хурдал! 🔥");
-return;
-}
-timeLeft--;
-const m = String(Math.floor(timeLeft / 60)).padStart(2, '0');
-const s = String(timeLeft % 60).padStart(2, '0');
-document.getElementById("timer-display").innerText = m + ":" + s;
-}, 1000);
-});
-document.getElementById("submit-morning-btn").addEventListener("click", function() {
-if (isNapMode) return alert("Муур унтаж байна 💤");
-const w = parseFloat(document.getElementById("weight-input").value);
-const skin = document.getElementById("skin-input").value;
-const outfit = document.getElementById("outfit-input").value;
-const yoga = document.getElementById("yoga-check").checked;
-if (!w) return alert("Жингээ бичээч ээ! 😾");
-let logs = [];
-try { logs = JSON.parse(localStorage.getItem("cat_logs") || "[]"); } catch (e) {}
-let prevWeight = logs.length > 0 ? logs[0].weight : w;
-let diff = (w - prevWeight).toFixed(1);
-let reply = "";
-let mood = "happy";
-if (w > 47.0) {
-mood = "angry";
-reply += w + " кг гэнэ үү?! 😱 Өмнөхөөсөө " + (diff > 0 ? "+" + diff : diff) + " кг болчихсон арчаагүй юм! Өнөөдөр нүүрс ус хас, 30 мин нэмэлт кардио хий! 🔥 ";
-} else if (w < 45.0) {
-mood = "angry";
-reply += w + " кг?! Хэтэрхий турж унах гээ юу? 😾 Эрүүл байж л тайзан дээр гялалзана, шим тэжээлтэй хоол ид! 🥗 ";
-} else {
-reply += w + " кг — яг миний хүссэн хэмжээ 👑 (" + (diff <= 0 ? "сайн байна" : "+" + diff + " кг нэмэгдсэн байна шүү") + "). ";
-}
-if (skin !== "perfect") {
-mood = "angry";
-reply += "Тэр нүүрэн дээрх батга чинь юу вэ?! Надаас илүү би уурлаж байна 😾 Арьсаа яаралтай цэвэрлэ! ";
-}
-if (outfit === "lazy") {
-mood = "angry";
-reply += "Ийм хувцастай гарах гээд алцганаад байгаа юм уу? Loser үү айн? 👗 Одоо соль! ";
-}
-if (!yoga) {
-mood = "angry";
-reply += "Ёогоо хийгээгүй байж өглөөний цай битгий бод! 🧘‍♀️🔥";
-} else if (mood === "happy") {
-reply += "Арьс, хувцаслалт, ёог бүгд төгс! Өнөөдөр жинхэнэ хатан хаан шиг гялалз ✨💅";
-}
-setCatMood(mood, reply);
-const today = new Date().toLocaleDateString('mn-MN');
-const diaryNote = "Жин: " + w + "кг (" + (diff >= 0 ? "+" + diff : diff) + "кг). Арьс: " + skin + ". Ёог: " + (yoga ? "Хийсэн" : "Үгүй") + ". Дүгнэлт: " + (mood === "happy" ? "Сэтгэл хангалуун 👑" : "Уурлаж шийтгэл оноосон 😾");
-logs.unshift({ date: today, weight: w, note: diaryNote });
-try { localStorage.setItem("cat_logs", JSON.stringify(logs.slice(0, 30))); } catch (e) {}
-renderLogs();
-});
 function renderLogs() {
-let logs = [];
-try { logs = JSON.parse(localStorage.getItem("cat_logs") || "[]"); } catch (e) {}
-const container = document.getElementById("log-list");
-if (logs.length === 0) {
-container.innerHTML = 'Одоогоор тэмдэглэл алга. Өглөөний тайлангаа өг! 😼';
-return;
+  var logs = JSON.parse(localStorage.getItem("cat_logs") || "[]");
+  document.getElementById("log-list").innerHTML = logs.map(function(l){ return '<div class="log-entry">📅 ' + l.date + ' — ' + l.weight + ' кг (' + (l.ok ? 'Төгс 👑' : 'Шийтгүүлсэн 😾') + ')</div>'; }).join("") || "Тэмдэглэл алга.";
 }
-container.innerHTML = logs.map(function(l) {
-return '📅 ' + l.date + ' — ' + l.weight + ' кг' + l.note + '';
-}).join("");
+function savePhoto(e) {
+  var f = e.target.files[0]; if (!f) return;
+  var r = new FileReader();
+  r.onload = function(ev) {
+    var photos = JSON.parse(localStorage.getItem("cat_photos") || "[]");
+    photos.unshift({ date: new Date().toLocaleDateString('mn-MN'), src: ev.target.result });
+    localStorage.setItem("cat_photos", JSON.stringify(photos.slice(0, 6)));
+    renderMirror();
+  };
+  r.readAsDataURL(f);
 }
-document.getElementById("photo-input").addEventListener("change", function(event) {
-const file = event.target.files[0];
-if (!file) return;
-const reader = new FileReader();
-reader.onload = function(e) {
-const img = new Image();
-img.onload = function() {
-const canvas = document.createElement('canvas');
-const scale = 300 / img.width;
-canvas.width = 300;
-canvas.height = img.height * scale;
-canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
-const dataUrl = canvas.toDataURL('image/jpeg', 0.7);
-let photos = [];
-try { photos = JSON.parse(localStorage.getItem("cat_photos") || "[]"); } catch (e) {}
-photos.unshift({ date: new Date().toLocaleDateString('mn-MN'), src: dataUrl });
-try { localStorage.setItem("cat_photos", JSON.stringify(photos.slice(0, 14))); } catch (e) {}
-renderMirror();
-setCatMood("happy", "Зураг зөвхөн чиний утсан дээр хадгалагдлаа 📸 Толинд өөрийгөө сайн хар, өчигдрийнхөөсөө хэр өөрчлөгдсөн байна? 👀✨");
-};
-img.src = e.target.result;
-};
-reader.readAsDataURL(file);
-});
 function renderMirror() {
-let photos = [];
-try { photos = JSON.parse(localStorage.getItem("cat_photos") || "[]"); } catch (e) {}
-const grid = document.getElementById("mirror-grid");
-if (photos.length === 0) {
-grid.innerHTML = 'Зураг оруулаагүй байна. Өөрийнхөө зургийг дарж харьцуулаарай 📸';
-return;
+  var photos = JSON.parse(localStorage.getItem("cat_photos") || "[]");
+  document.getElementById("mirror-grid").innerHTML = photos.slice(0, 2).map(function(p){ return '<div class="mirror-item"><img src="'+p.src+'"><div>'+p.date+'</div></div>'; }).join("") || "Зураг алга.";
 }
-let html = 'Өнөөдөр (' + photos[0].date + ')';
-if (photos.length > 1) {
-const old = photos[photos.length - 1];
-html += 'Өмнөх (' + old.date + ')';
+function judgeExcuse() {
+  var ex = document.getElementById("excuse-input").value.trim();
+  if (!ex) return alert("Шалтаг бич! 😾");
+  document.getElementById("cat-emoji").innerText = "😾🔥";
+  document.getElementById("cat-message").innerText = '"' + ex + '" гэнэ үү?! Шалтаг тоочоод алцганаад байх юм, loser үү айн? Маргааш 06:30-д бос! 👑';
 }
-grid.innerHTML = html;
+function switchTab(t, el) {
+  document.querySelectorAll(".tab").forEach(function(b){ b.classList.remove("active"); });
+  el.classList.add("active");
+  ["morning","mirror","court","logbook"].forEach(function(id){ document.getElementById("tab-"+id).classList.toggle("hidden", id!==t); });
 }
-document.getElementById("save-key-btn").addEventListener("click", function() {
-try { localStorage.setItem("gemini_key", document.getElementById("api-key-input").value.trim()); } catch (e) {}
-alert("Түлхүүр утсан дээр хадгалагдлаа! 🔑");
-});
-document.getElementById("judge-btn").addEventListener("click", async function() {
-if (isNapMode) return alert("Муур унтаж байна 💤");
-const excuse = document.getElementById("excuse-input").value.trim();
-if (!excuse) return alert("Шалтаг эсвэл тайлангаа бич! 😾");
-let apiKey = null;
-try { apiKey = localStorage.getItem("gemini_key"); } catch (e) {}
-if (!apiKey || !navigator.onLine) {
-setCatMood("angry", '"' + excuse + '" гэнэ үү?! 😾 Шалтаг тоочоод алцганаад байх юм! Арчаагүй юм, loser үү айн? Маргааш өглөө 06:30-д яг цагтаа босож, нэмэлт 15 минут сунгалт хийж шийтгэлээ амс! 🔥👑');
-return;
-}
-setCatMood("angry", "Шалтгийг чинь шалгаж байна... 😼⏳");
-const prompt = 'Чи бол цасан цагаан үстэй, цэнхэр нүдтэй, маш ихэмсэг бөгөөд хатуу "Stage Mom" муур. Хэрэглэгчийн оройн тайлан/шалтаг: "' + excuse + '". ДҮРЭМ: 1. Монгол хэлээр, эможи ихтэй (😼👑💅🔥🙄), сонин сонин өвөрмөц хэллэгтэй хариу бич. 2. Хамгийн дээд тал нь хэлж болох хатуу үгс зөвхөн: "арчаагүй юм", "loser үү айн?", "алцганаад бай". Үүнээс өөр бүдүүлэг эсвэл доромжилсон үг ОГТ бүү хэрэглэ. 3. Богино (2-3 өгүүлбэр), хурц бөгөөд маргааш өглөөний шийтгэл оноо.';
-try {
-const res = await fetch("https://googleapis.com" + apiKey, {
-
-method: "POST",
-headers: { "Content-Type": "application/json" },
-body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
-});
-const data = await res.json();
-if (data.candidates && data.candidates[0]) {
-setCatMood("angry", data.candidates[0].content.parts[0].text);
-} else {
-throw new Error("API алдаа");
-}
-} catch (e) {
-setCatMood("angry", "Интернэт эсвэл түлхүүр алдаатай ч би чамайг харж л байна! 😾 Наад шалтаг чинь огт үнэмшилгүй байна, loser үү айн? Маргааш 06:30-д бэлэн бай! 🔥");
-}
-});
-document.querySelectorAll(".tab").forEach(function(tab) {
-tab.addEventListener("click", function() {
-document.querySelectorAll(".tab").forEach(function(t) { t.classList.remove("active"); });
-tab.classList.add("active");
-const target = tab.getAttribute("data-tab");
-["morning", "mirror", "court", "logbook"].forEach(function(id) {
-document.getElementById("tab-" + id).classList.toggle("hidden", id !== target);
-});
-});
-});
-});
 </script>
 </body>
 </html>
-
-
